@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Tech Forge — Robotics, Electronics & Website Development" },
-      { name: "description", content: "Tech Forge: robotics, electronics and programming projects, plus modern professional websites from $25." },
+      { name: "description", content: "Tech Forge: robotics, electronics and programming projects, plus modern professional websites from $10." },
       { property: "og:title", content: "Tech Forge — Build. Code. Innovate." },
       { property: "og:description", content: "Robotics & electronics projects and professional website development." },
     ],
@@ -23,11 +23,11 @@ const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavio
 const FAQ = [
   ["What is Tech Forge?", "Tech Forge is a creative technology brand focused on robotics, electronics, programming and website development."],
   ["What type of websites do you create?", "Business, portfolio, personal, e-commerce, educational, blog websites and more."],
-  ["How much does a website cost?", "Packages start at $25 (Basic), $50 (Business) and $100 (Premium). Final pricing depends on your requirements; domain, hosting and third-party fees may be additional."],
+  ["How much does a website cost?", "Packages start at $10 (Basic), $20 (Business) and $40 (Premium). Final pricing depends on your requirements; domain, hosting and third-party fees may be additional."],
   ["How can I order a website?", "Fill in the order form on this page. It opens WhatsApp with your details prefilled — press Send to place your order."],
   ["How long does development take?", "It depends on the project's size and requirements. Discuss your timeline with us on WhatsApp."],
   ["Can I contact you on WhatsApp?", "Yes! Message us at +94 77 647 1681."],
-  ["Where can I watch your videos?", "On our YouTube channel @techforge.26. TikTok is coming soon."],
+  ["Where can I watch your videos?", "On our YouTube channel @techforge.26 and our TikTok @tech.forge26."],
 ];
 const TYPES = ["Business", "Portfolio", "Personal", "E-commerce", "Educational", "Blog", "Other"];
 
@@ -214,7 +214,7 @@ function Index() {
           <div className="grid content-start gap-1 text-sm">
             <b>Connect</b>
             <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">YouTube</a>
-            {site.tiktokUrl ? <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">TikTok</a> : <span className="text-muted-foreground">TikTok — Coming Soon</span>}
+            <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">TikTok</a>
             <a href={waLink()} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">WhatsApp</a>
             <p className="mt-3 text-xs text-muted-foreground">Privacy: this site does not store your personal information. Order details are sent only through WhatsApp when you choose to send them.</p>
           </div>
