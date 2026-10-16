@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV = [["Home", "home"], ["Projects", "projects"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
+const NAV: [string, string][] = [["Home", "home"], ["Projects", "projects"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
 const FAQ = [
