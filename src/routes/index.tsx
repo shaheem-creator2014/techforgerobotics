@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard } from "lucide-react";
+import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2 } from "lucide-react";
 import logo from "@/assets/techforge-logo.jpg.asset.json";
 import { packages, projects, site, videos, waLink } from "@/config/site";
 import { ChannelLinks, ForgeAssistant, Modal, TikTokButton, WhatsAppFloat } from "@/components/Widgets";
@@ -124,7 +124,10 @@ function Index() {
           {videos[tab].length > 0 ? (
             <div className="grid gap-4 md:grid-cols-2">{videos[tab].map((v) => <iframe key={v} src={v} className="aspect-video w-full rounded-xl" allowFullScreen title="Tech Forge video" />)}</div>
           ) : tab === "tiktok" ? (
-            <p className="text-muted-foreground">Tech Forge TikTok videos will be available soon.</p>
+            <>
+              <p className="mb-4 text-muted-foreground">Watch Tech Forge on TikTok — new videos are posted on our profile.</p>
+              <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary"><Music2 className="size-4" />Visit our TikTok</a>
+            </>
           ) : (
             <p className="mb-4 text-muted-foreground">Watch all our robotics and electronics videos on YouTube.</p>
           )}
