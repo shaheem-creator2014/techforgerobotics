@@ -4,17 +4,17 @@ export const site = {
   tagline: "Build. Code. Innovate.",
   whatsappNumber: "94776471681",
   youtubeUrl: "https://youtube.com/@techforge.26",
-  // Add your TikTok profile URL here — the TikTok buttons enable automatically.
-  tiktokUrl: "",
+  // TikTok profile URL — drives every TikTok button on the site.
+  tiktokUrl: "https://www.tiktok.com/@tech.forge26",
 };
 
 export const waLink = (text = "Hi Tech Forge! I would like to order a website.") =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 export const packages = [
-  { id: "Basic", name: "BASIC", price: 25, popular: false, features: ["One-page website", "Mobile responsive", "Modern design", "Contact button"] },
-  { id: "Business", name: "BUSINESS", price: 50, popular: true, features: ["Multi-section business website", "Professional design", "Contact form", "WhatsApp integration", "Mobile optimization"] },
-  { id: "Premium", name: "PREMIUM", price: 100, popular: false, features: ["Custom multi-page website", "Premium interface", "Advanced interactive features", "Custom functionality by agreement"] },
+  { id: "Basic", name: "BASIC", price: 10, popular: false, features: ["One-page website", "Mobile responsive", "Modern design", "Contact button"] },
+  { id: "Business", name: "BUSINESS", price: 20, popular: true, features: ["Multi-section business website", "Professional design", "Contact form", "WhatsApp integration", "Mobile optimization"] },
+  { id: "Premium", name: "PREMIUM", price: 40, popular: false, features: ["Custom multi-page website", "Premium interface", "Advanced interactive features", "Custom functionality by agreement"] },
 ];
 
 export const projects = [

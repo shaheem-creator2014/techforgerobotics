@@ -30,21 +30,14 @@ export function ChannelLinks() {
 }
 
 export function TikTokButton({ card }: { card?: boolean }) {
-  const enabled = !!site.tiktokUrl;
   if (card)
-    return enabled ? (
+    return (
       <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="glass flex items-center gap-4 p-4 hover:glow">
         <Music2 className="size-8 text-cyan" /><div><div className="font-semibold">TikTok</div><div className="text-sm text-muted-foreground">Visit our TikTok</div></div>
       </a>
-    ) : (
-      <div className="glass flex items-center gap-4 p-4 opacity-60" aria-disabled="true">
-        <Music2 className="size-8 text-cyan" /><div><div className="font-semibold">TikTok — Coming Soon</div><div className="text-sm text-muted-foreground">Link coming soon</div></div>
-      </div>
     );
-  return enabled ? (
+  return (
     <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Music2 className="size-4" />TikTok</a>
-  ) : (
-    <button disabled className="btn btn-ghost"><Music2 className="size-4" />TikTok — Coming Soon</button>
   );
 }
 
@@ -56,7 +49,7 @@ export function WhatsAppFloat() {
   );
 }
 
-type Msg = { from: "bot" | "user"; text: string; actions?: ("order" | "wa" | "yt")[] };
+type Msg = { from: "bot" | "user"; text: string; actions?: ("order" | "wa" | "yt" | "tt")[] };
 const WELCOME = "Hello! Welcome to Tech Forge. I'm Forge Assistant, your automated technology helper. How can I assist you today?";
 const SUGGEST = ["Website prices", "How to order?", "Robotics projects", "Contact on WhatsApp", "YouTube channel", "TikTok"];
 
@@ -68,7 +61,7 @@ function reply(q: string): Msg {
   if (has("order", "buy", "hire", "build my")) return { from: "bot", text: "To order, fill in the website order form. Your details are sent to Tech Forge via WhatsApp — just press Send in WhatsApp to finish.", actions: ["order", "wa"] };
   if (has("whatsapp", "contact", "phone", "talk", "reach")) return { from: "bot", text: "You can contact Tech Forge directly on WhatsApp: +94 77 647 1681.", actions: ["wa"] };
   if (has("youtube", "video", "watch")) return { from: "bot", text: "Watch Tech Forge projects on YouTube: @techforge.26", actions: ["yt"] };
-  if (has("tiktok")) return { from: "bot", text: "Our TikTok channel is coming soon! Follow us on YouTube in the meantime.", actions: ["yt"] };
+  if (has("tiktok")) return { from: "bot", text: "Follow Tech Forge on TikTok: @tech.forge26", actions: ["tt"] };
   if (has("robot", "project", "arduino", "esp32", "led", "oled", "electronic")) return { from: "bot", text: "Tech Forge builds robotics & electronics projects like an ESP32 Traffic Light System, Arduino Knight Rider LEDs, an RGB LED Controller and OLED display projects. Check the Projects section!" };
   if (has("website", "web", "develop")) return { from: "bot", text: "We build modern, mobile-friendly websites for businesses, creators and personal brands — Basic, Business and Premium packages available.", actions: ["order"] };
   if (has("tech forge", "who", "about", "what is")) return { from: "bot", text: "Tech Forge is a creative technology brand dedicated to robotics, electronics, programming and website development." };
@@ -112,6 +105,7 @@ export function ForgeAssistant({ onOrder }: { onOrder: () => void }) {
                     {m.actions.includes("order") && <button className="btn btn-primary !px-3 !py-1 text-xs" onClick={() => { setOpen(false); onOrder(); }}>Order Website</button>}
                     {m.actions.includes("wa") && <a className="btn btn-wa !px-3 !py-1 text-xs" href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp</a>}
                     {m.actions.includes("yt") && <a className="btn btn-ghost !px-3 !py-1 text-xs" href={site.youtubeUrl} target="_blank" rel="noopener noreferrer">YouTube</a>}
+                    {m.actions.includes("tt") && <a className="btn btn-ghost !px-3 !py-1 text-xs" href={site.tiktokUrl} target="_blank" rel="noopener noreferrer">TikTok</a>}
                   </div>
                 )}
               </div>
