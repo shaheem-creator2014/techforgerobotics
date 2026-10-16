@@ -1,24 +1,233 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard } from "lucide-react";
+import logo from "@/assets/techforge-logo.jpg.asset.json";
+import { packages, projects, site, videos, waLink } from "@/config/site";
+import { ChannelLinks, ForgeAssistant, Modal, TikTokButton, WhatsAppFloat } from "@/components/Widgets";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Tech Forge — Robotics, Electronics & Website Development" },
+      { name: "description", content: "Tech Forge: robotics, electronics and programming projects, plus modern professional websites from $25." },
+      { property: "og:title", content: "Tech Forge — Build. Code. Innovate." },
+      { property: "og:description", content: "Robotics & electronics projects and professional website development." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+const NAV = [["Home", "home"], ["Projects", "projects"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
+const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+
+const FAQ = [
+  ["What is Tech Forge?", "Tech Forge is a creative technology brand focused on robotics, electronics, programming and website development."],
+  ["What type of websites do you create?", "Business, portfolio, personal, e-commerce, educational, blog websites and more."],
+  ["How much does a website cost?", "Packages start at $25 (Basic), $50 (Business) and $100 (Premium). Final pricing depends on your requirements; domain, hosting and third-party fees may be additional."],
+  ["How can I order a website?", "Fill in the order form on this page. It opens WhatsApp with your details prefilled — press Send to place your order."],
+  ["How long does development take?", "It depends on the project's size and requirements. Discuss your timeline with us on WhatsApp."],
+  ["Can I contact you on WhatsApp?", "Yes! Message us at +94 77 647 1681."],
+  ["Where can I watch your videos?", "On our YouTube channel @techforge.26. TikTok is coming soon."],
+];
+const TYPES = ["Business", "Portfolio", "Personal", "E-commerce", "Educational", "Blog", "Other"];
+
+function Section({ id, title, children }: { id: string; title?: string; children: React.ReactNode }) {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <section id={id} className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
+      {title && <h2 className="mb-10 text-center text-3xl font-extrabold md:text-4xl"><span className="text-gradient">{title}</span></h2>}
+      {children}
+    </section>
+  );
+}
+
+function Index() {
+  const [menu, setMenu] = useState(false);
+  const [channels, setChannels] = useState(false);
+  const [proj, setProj] = useState<(typeof projects)[number] | null>(null);
+  const [tab, setTab] = useState<"tiktok" | "youtube">("tiktok");
+  const [faq, setFaq] = useState<number | null>(0);
+  const [pkg, setPkg] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const order = (p?: string) => { if (p) setPkg(p); go("order"); };
+
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const v = (k: string) => String(f.get(k) || "").trim() || "-";
+    const msg = `*NEW WEBSITE ORDER — TECH FORGE*\n\nName: ${v("name")}\nEmail: ${v("email")}\nWhatsApp: ${v("phone")}\nBusiness/Website Name: ${v("biz")}\nWebsite Type: ${v("type")}\nPackage: ${v("pkg")}\n\nRequirements:\n${v("req")}\n\nPreferred Colors: ${v("colors")}\nBudget: ${v("budget")}\nPreferred Completion Date: ${v("date")}\nNotes: ${v("notes")}`;
+    window.open(waLink(msg), "_blank", "noopener");
+    setSent(true);
+  };
+
+  return (
+    <div className="relative overflow-x-hidden">
+      <div className="circuit-bg pointer-events-none fixed inset-0 -z-10" />
+      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <button onClick={() => go("home")} className="flex items-center gap-2">
+            <img src={logo.url} alt="Tech Forge logo" className="size-10 rounded-full" />
+            <span className="font-display font-extrabold tracking-wider">TECH <span className="text-cyan">FORGE</span></span>
+          </button>
+          <nav className="hidden gap-5 text-sm lg:flex">
+            {NAV.filter(([, id]) => id !== "order").map(([n, id]) => <button key={id} onClick={() => go(id)} className="hover:text-cyan">{n}</button>)}
+          </nav>
+          <button onClick={() => order()} className="btn btn-primary hidden !py-2 text-sm lg:inline-flex">Order Website</button>
+          <button className="lg:hidden" onClick={() => setMenu(!menu)} aria-label="Menu">{menu ? <X /> : <Menu />}</button>
+        </div>
+        {menu && (
+          <nav className="grid gap-1 border-t px-4 py-3 lg:hidden">
+            {NAV.map(([n, id]) => <button key={id} onClick={() => { setMenu(false); go(id); }} className="py-2 text-left hover:text-cyan">{n}</button>)}
+          </nav>
+        )}
+      </header>
+
+      {/* HERO */}
+      <section id="home" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
+        <div>
+          <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">WELCOME TO <span className="text-gradient">TECH FORGE</span></h1>
+          <p className="mt-4 text-xl text-cyan">Building the Future Through Robotics & Technology</p>
+          <p className="mt-4 text-muted-foreground">Explore robotics, electronics, programming, and innovative technology projects. We also create modern, professional websites for businesses, creators, and personal brands.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button onClick={() => go("projects")} className="btn btn-primary">Explore Projects</button>
+            <button onClick={() => setChannels(true)} className="btn btn-ghost">View Channel</button>
+            <button onClick={() => order()} className="btn btn-ghost">Order a Website</button>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa"><MessageCircle className="size-4" />Chat on WhatsApp</a>
+          </div>
+        </div>
+        <div className="flex justify-center">
+          <img src={logo.url} alt="Tech Forge official logo" className="glow w-64 animate-pulse rounded-full [animation-duration:4s] md:w-96" />
+        </div>
+      </section>
+
+      <Section id="projects" title="Robotics Projects">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => (
+            <div key={p.title} className="glass flex flex-col p-5 transition hover:-translate-y-1 hover:glow">
+              <div className="mb-4 flex h-32 items-center justify-center rounded-xl bg-background/60"><CircuitBoard className="size-14 text-cyan" /></div>
+              <h3 className="text-lg">{p.title}</h3>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.desc}</p>
+              <div className="my-3 flex flex-wrap gap-2">{p.tags.map((t) => <span key={t} className="rounded-full border px-2 py-0.5 text-xs text-cyan">{t}</span>)}</div>
+              <button onClick={() => setProj(p)} className="btn btn-ghost !py-2 text-sm">View Details</button>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="videos" title="Videos">
+        <div className="mb-6 flex justify-center gap-2">
+          {(["tiktok", "youtube"] as const).map((t) => (
+            <button key={t} onClick={() => setTab(t)} className={`btn !py-2 ${tab === t ? "btn-primary" : "btn-ghost"}`}>{t === "tiktok" ? "TikTok Videos" : "YouTube Videos"}</button>
+          ))}
+        </div>
+        <div className="glass p-8 text-center">
+          {videos[tab].length > 0 ? (
+            <div className="grid gap-4 md:grid-cols-2">{videos[tab].map((v) => <iframe key={v} src={v} className="aspect-video w-full rounded-xl" allowFullScreen title="Tech Forge video" />)}</div>
+          ) : tab === "tiktok" ? (
+            <p className="text-muted-foreground">Tech Forge TikTok videos will be available soon.</p>
+          ) : (
+            <p className="mb-4 text-muted-foreground">Watch all our robotics and electronics videos on YouTube.</p>
+          )}
+          {tab === "youtube" && <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-4"><Youtube className="size-4" />Watch on YouTube</a>}
+        </div>
+      </Section>
+
+      <Section id="services" title="Let's Build Your Dream Website">
+        <p className="mx-auto -mt-6 mb-10 max-w-2xl text-center text-muted-foreground">Get a modern, professional, and mobile-friendly website built for your business, personal brand, or project.</p>
+        <div className="grid gap-6 md:grid-cols-3">
+          {packages.map((p) => (
+            <div key={p.id} className={`glass relative flex flex-col p-6 ${p.popular ? "glow border-cyan" : ""}`}>
+              {p.popular && <span className="btn-primary absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-bold">Most Popular</span>}
+              <h3 className="text-xl text-cyan">{p.name}</h3>
+              <div className="my-4"><span className="text-sm text-muted-foreground">Starting at </span><span className="font-display text-4xl font-extrabold">${p.price}</span> <span className="text-sm text-muted-foreground">USD</span></div>
+              <ul className="mb-6 flex-1 space-y-2 text-sm">{p.features.map((f) => <li key={f} className="flex gap-2"><Check className="size-4 shrink-0 text-cyan" />{f}</li>)}</ul>
+              <button onClick={() => order(p.id)} className="btn btn-primary">Order Now</button>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-sm text-muted-foreground">Final pricing depends on your requirements. Domain, hosting, and third-party service fees may be additional.</p>
+        <div className="mt-6 text-center"><a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa"><MessageCircle className="size-4" />Ask on WhatsApp</a></div>
+      </Section>
+
+      <Section id="order" title="Order Your Website">
+        <form onSubmit={submit} className="glass mx-auto grid max-w-3xl gap-4 p-6 md:grid-cols-2">
+          <label className="grid gap-1 text-sm">Full Name *<input name="name" required className="field" /></label>
+          <label className="grid gap-1 text-sm">Email Address *<input name="email" type="email" required className="field" /></label>
+          <label className="grid gap-1 text-sm">WhatsApp Number *<input name="phone" type="tel" required pattern="[+0-9 \-]{7,}" className="field" /></label>
+          <label className="grid gap-1 text-sm">Business / Website Name<input name="biz" className="field" /></label>
+          <label className="grid gap-1 text-sm">Website Type *
+            <select name="type" required className="field" defaultValue=""><option value="" disabled>Select type</option>{TYPES.map((t) => <option key={t}>{t}</option>)}</select>
+          </label>
+          <label className="grid gap-1 text-sm">Selected Package *
+            <select name="pkg" required className="field" value={pkg} onChange={(e) => setPkg(e.target.value)}><option value="" disabled>Select package</option>{packages.map((p) => <option key={p.id} value={p.id}>{p.name} — from ${p.price}</option>)}</select>
+          </label>
+          <label className="grid gap-1 text-sm md:col-span-2">Website Requirements *<textarea name="req" required rows={4} className="field" /></label>
+          <label className="grid gap-1 text-sm">Preferred Colors<input name="colors" className="field" /></label>
+          <label className="grid gap-1 text-sm">Budget<input name="budget" className="field" /></label>
+          <label className="grid gap-1 text-sm">Preferred Completion Date<input name="date" type="date" className="field" /></label>
+          <label className="grid gap-1 text-sm md:col-span-2">Additional Notes<textarea name="notes" rows={3} className="field" /></label>
+          <div className="flex flex-wrap gap-3 md:col-span-2">
+            <button type="submit" className="btn btn-primary">Submit Order</button>
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa"><MessageCircle className="size-4" />WhatsApp Us</a>
+          </div>
+          {sent && <p className="rounded-xl border border-cyan p-3 text-sm text-cyan md:col-span-2">WhatsApp has opened with your order details. Please press <b>Send</b> in WhatsApp to finish placing your order.</p>}
+        </form>
+      </Section>
+
+      <Section id="about" title="About Tech Forge">
+        <div className="glass grid items-center gap-8 p-8 md:grid-cols-[1fr_auto]">
+          <p className="text-lg text-muted-foreground">Tech Forge is a creative technology brand dedicated to robotics, electronics, programming, and digital innovation. We explore exciting projects using Arduino, ESP32, and modern technology while also helping individuals and businesses build professional websites.</p>
+          <div className="grid grid-cols-2 gap-4">{[Cpu, Code2, Globe, Zap].map((I, i) => <div key={i} className="glow flex size-16 items-center justify-center rounded-2xl bg-background/60"><I className="size-8 text-cyan" /></div>)}</div>
+        </div>
+      </Section>
+
+      <Section id="faq" title="FAQ">
+        <div className="mx-auto max-w-3xl space-y-3">
+          {FAQ.map(([q, a], i) => (
+            <div key={q} className="glass">
+              <button onClick={() => setFaq(faq === i ? null : i)} aria-expanded={faq === i} className="flex w-full items-center justify-between p-4 text-left font-semibold">{q}<ChevronDown className={`size-5 transition ${faq === i ? "rotate-180" : ""}`} /></button>
+              {faq === i && <p className="px-4 pb-4 text-muted-foreground">{a}</p>}
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section id="contact" title="Contact">
+        <div className="glass flex flex-wrap justify-center gap-3 p-8">
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa"><MessageCircle className="size-4" />WhatsApp</a>
+          <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Youtube className="size-4" />YouTube</a>
+          <TikTokButton />
+          <button onClick={() => order()} className="btn btn-primary">Order Website</button>
+        </div>
+      </Section>
+
+      <footer className="border-t bg-card/40">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
+          <div>
+            <img src={logo.url} alt="Tech Forge logo" className="mb-3 size-16 rounded-full" />
+            <p className="text-cyan">{site.tagline}</p>
+          </div>
+          <div className="grid gap-1 text-sm">
+            <b>Quick Links</b>
+            {NAV.map(([n, id]) => <button key={id} onClick={() => go(id)} className="text-left text-muted-foreground hover:text-cyan">{n === "Projects" ? "Robotics Projects" : n === "Services" ? "Website Services" : n}</button>)}
+          </div>
+          <div className="grid content-start gap-1 text-sm">
+            <b>Connect</b>
+            <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">YouTube</a>
+            {site.tiktokUrl ? <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">TikTok</a> : <span className="text-muted-foreground">TikTok — Coming Soon</span>}
+            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-cyan">WhatsApp</a>
+            <p className="mt-3 text-xs text-muted-foreground">Privacy: this site does not store your personal information. Order details are sent only through WhatsApp when you choose to send them.</p>
+          </div>
+        </div>
+        <p className="pb-6 text-center text-xs text-muted-foreground">© 2026 Tech Forge. All rights reserved.</p>
+      </footer>
+
+      <Modal open={channels} onClose={() => setChannels(false)} title="Our Channels"><ChannelLinks /></Modal>
+      <Modal open={!!proj} onClose={() => setProj(null)} title={proj?.title ?? ""}>
+        {proj && <><p className="text-muted-foreground">{proj.details}</p><div className="mt-4 flex flex-wrap gap-2">{proj.tags.map((t) => <span key={t} className="rounded-full border px-2 py-0.5 text-xs text-cyan">{t}</span>)}</div></>}
+      </Modal>
+      <WhatsAppFloat />
+      <ForgeAssistant onOrder={() => order()} />
     </div>
   );
 }
