@@ -18,6 +18,7 @@ export const packages = [
 ];
 
 export const projects = [
+  { title: "JARVIS — AI Assistant", desc: "A futuristic AI assistant interface with an interactive network visualization, inspector panel, filters, and command bar.", tags: ["AI", "Interactive UI", "JARVIS"], details: "JARVIS features a dark, futuristic dashboard with connected visual nodes, categorized information, an inspector panel, and an assistant command bar." },
   { title: "ESP32 Traffic Light System", desc: "A traffic light simulation controlled by an ESP32 microcontroller.", tags: ["ESP32", "LEDs", "C++"], details: "This project uses an ESP32 to cycle red, yellow and green LEDs in a timed traffic light sequence. Great for learning GPIO control and timing logic." },
   { title: "Arduino Knight Rider LEDs", desc: "The classic scanning LED light effect built with Arduino.", tags: ["Arduino", "LEDs"], details: "A row of LEDs lights up back and forth in the famous Knight Rider pattern, demonstrating loops and digital outputs on Arduino." },
   { title: "RGB LED Controller", desc: "Mix colors with an RGB LED using PWM signals.", tags: ["Arduino", "PWM", "RGB"], details: "Control red, green and blue channels of an RGB LED with PWM to create custom colors and transitions." },
