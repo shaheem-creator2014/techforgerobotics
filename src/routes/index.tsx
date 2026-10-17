@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2 } from "lucide-react";
-import logo from "@/assets/techforge-logo.png.asset.json";
 import { packages, projects, site, videos, waLink } from "@/config/site";
 import { ChannelLinks, ForgeAssistant, Modal, TikTokButton, WhatsAppFloat } from "@/components/Widgets";
 
@@ -66,7 +65,7 @@ function Index() {
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <button onClick={() => go("home")} className="flex items-center gap-2">
-            <img src={logo.url} alt="Tech Forge logo" className="size-10 rounded-full" />
+            <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" className="size-10 rounded-full" />
             <span className="font-display font-extrabold tracking-wider">TECH <span className="text-cyan">FORGE</span></span>
           </button>
           <nav className="hidden gap-5 text-sm lg:flex">
@@ -96,7 +95,7 @@ function Index() {
           </div>
         </div>
         <div className="flex justify-center">
-          <img src={logo.url} alt="Tech Forge official logo" className="glow w-64 animate-pulse rounded-full [animation-duration:4s] md:w-96" />
+          <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge official logo" className="glow w-64 animate-pulse rounded-full [animation-duration:4s] md:w-96" />
         </div>
       </section>
 
@@ -207,7 +206,7 @@ function Index() {
       <footer className="border-t bg-card/40">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
           <div>
-            <img src={logo.url} alt="Tech Forge logo" className="mb-3 size-16 rounded-full" />
+            <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" className="mb-3 size-16 rounded-full" />
             <p className="text-cyan">{site.tagline}</p>
           </div>
           <div className="grid gap-1 text-sm">
