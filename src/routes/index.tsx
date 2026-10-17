@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV: [string, string][] = [["Home", "home"], ["Projects", "projects"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
+const NAV: [string, string][] = [["Home", "home"], ["Projects", "projects"], ["Portfolio", "portfolio"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
 const FAQ = [
@@ -110,6 +110,22 @@ function Index() {
               <button onClick={() => setProj(p)} className="btn btn-ghost !py-2 text-sm">View Details</button>
             </div>
           ))}
+        </div>
+      </Section>
+
+      <Section id="portfolio" title="Website Portfolio">
+        <p className="mx-auto mb-8 max-w-2xl text-center text-muted-foreground">Explore websites developed by TECH FORGE.</p>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <article className="glass flex flex-col overflow-hidden p-5">
+            <div className="mb-4 flex h-36 items-center justify-center rounded-xl bg-background/60">
+              <Globe className="size-14 text-cyan" aria-hidden="true" />
+            </div>
+            <h3 className="text-xl font-bold">StudySnap HW</h3>
+            <p className="mt-2 flex-1 text-sm text-muted-foreground">A student-focused website project. Explore it to see the experience.</p>
+            <div className="mt-5">
+              <a href="https://studysnaphw.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-primary">Visit Website</a>
+            </div>
+          </article>
         </div>
       </Section>
 
