@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2 } from "lucide-react";
-import logo from "@/assets/techforge-logo.jpg.asset.json";
+import logo from "@/assets/techforge-logo.png.asset.json";
 import { packages, projects, site, videos, waLink } from "@/config/site";
 import { ChannelLinks, ForgeAssistant, Modal, TikTokButton, WhatsAppFloat } from "@/components/Widgets";
 
