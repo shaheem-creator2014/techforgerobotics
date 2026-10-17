@@ -74,12 +74,8 @@ export function ForgeAssistant({ onOrder }: { onOrder: () => void }) {
   const [msgs, setMsgs] = useState<Msg[]>([{ from: "bot", text: WELCOME }]);
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
-  const messageList = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // Scroll only the chat message list, not the entire page or mobile viewport.
-    const list = messageList.current;
-    if (open && list) list.scrollTop = list.scrollHeight;
-  }, [msgs, typing, open]);
+  const end = useRef<HTMLDivElement>(null);
+  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [msgs, typing]);
 
   const send = (text: string) => {
     if (!text.trim()) return;
@@ -95,12 +91,12 @@ export function ForgeAssistant({ onOrder }: { onOrder: () => void }) {
         {open ? <X /> : <Bot className="size-7" />}
       </button>
       {open && (
-        <div className="glass glow fixed bottom-24 right-3 z-50 flex h-[min(28rem,calc(100dvh-7rem))] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden !bg-card">
+        <div className="glass glow fixed bottom-40 right-3 z-50 flex h-[28rem] w-[calc(100vw-1.5rem)] max-w-sm flex-col overflow-hidden !bg-card">
           <div className="border-b p-3">
             <div className="flex items-center gap-2 font-display text-cyan"><Bot className="size-5" />FORGE ASSISTANT</div>
             <div className="text-xs text-muted-foreground">Automated assistant — not a live AI</div>
           </div>
-          <div ref={messageList} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3 text-sm">
+          <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
             {msgs.map((m, i) => (
               <div key={i} className={m.from === "user" ? "text-right" : ""}>
                 <div className={`inline-block max-w-[85%] whitespace-pre-line rounded-2xl px-3 py-2 text-left ${m.from === "user" ? "bg-primary text-primary-foreground" : "bg-background/60"}`}>{m.text}</div>
@@ -115,6 +111,7 @@ export function ForgeAssistant({ onOrder }: { onOrder: () => void }) {
               </div>
             ))}
             {typing && <div className="inline-block animate-pulse rounded-2xl bg-background/60 px-3 py-2">•••</div>}
+            <div ref={end} />
           </div>
           <div className="flex gap-1 overflow-x-auto px-3 pb-2">
             {SUGGEST.map((s) => <button key={s} onClick={() => send(s)} className="shrink-0 rounded-full border px-2 py-1 text-xs text-cyan">{s}</button>)}
