@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep `/index` as a permanent redirect to `/` using the escaped `[index].tsx` route filename, so older page links resolve without duplicating the homepage.
