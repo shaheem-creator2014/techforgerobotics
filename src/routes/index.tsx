@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2, ArrowUpRight, ArrowDown, Radio, Bot, Lightbulb, SlidersHorizontal, Monitor } from "lucide-react";
 import { packages, projects, site, videos, waLink } from "@/config/site";
 import { ChannelLinks, ForgeAssistant, Modal, TikTokButton, WhatsAppFloat } from "@/components/Widgets";
 
@@ -33,9 +33,23 @@ const FAQ = [
 const TYPES = ["Business", "Portfolio", "Personal", "E-commerce", "Educational", "Blog", "Other"];
 
 function Section({ id, title, children }: { id: string; title?: string; children: React.ReactNode }) {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        element.classList.add("is-visible");
+        observer.disconnect();
+      }
+    }, { threshold: 0.06 });
+    element.classList.add("reveal-ready");
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <section id={id} className="mx-auto max-w-6xl scroll-mt-20 px-4 py-20">
-      {title && <h2 className="mb-10 text-center text-3xl font-extrabold md:text-4xl"><span className="text-gradient">{title}</span></h2>}
+    <section ref={ref} id={id} className="forge-section mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
+      {title && <div className="section-heading"><span className="section-kicker">{id === "services" ? "DIGITAL EXPERIENCES" : id === "projects" ? "ENGINEERED TO INSPIRE" : `TECH FORGE / ${id.toUpperCase()}`}</span><h2 className="mt-3 text-2xl font-extrabold md:text-4xl">{title}</h2><div className="heading-rule" /></div>}
       {children}
     </section>
   );
@@ -62,19 +76,19 @@ function Index() {
   };
 
   return (
-    <div className="relative overflow-x-hidden">
+    <div className="forge-page relative isolate">
       <div className="circuit-bg pointer-events-none fixed inset-0 -z-10" />
-      <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <button onClick={() => go("home")} className="flex items-center gap-2">
+      <header className="forge-header sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+          <button onClick={() => go("home")} className="flex min-w-0 items-center gap-3">
             <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" className="size-10 rounded-full" />
-            <span className="font-display font-extrabold tracking-wider">TECH <span className="text-cyan">FORGE</span></span>
+            <span className="truncate font-display text-sm font-extrabold tracking-wider">TECH <span className="text-cyan">FORGE</span></span>
           </button>
-          <nav className="hidden gap-5 text-sm lg:flex">
+          <nav className="hidden gap-5 text-sm text-muted-foreground lg:flex" aria-label="Main navigation">
             {NAV.filter(([, id]) => id !== "order").map(([n, id]) => <button key={id} onClick={() => go(id)} className="hover:text-cyan">{n}</button>)}
           </nav>
           <button onClick={() => order()} className="btn btn-primary hidden !py-2 text-sm lg:inline-flex">Order Website</button>
-          <button className="lg:hidden" onClick={() => setMenu(!menu)} aria-label="Menu">{menu ? <X /> : <Menu />}</button>
+          <button className="rounded-lg border p-2 text-cyan lg:hidden" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu}>{menu ? <X /> : <Menu />}</button>
         </div>
         {menu && (
           <nav className="grid gap-1 border-t px-4 py-3 lg:hidden">
@@ -84,34 +98,43 @@ function Index() {
       </header>
 
       {/* HERO */}
-      <section id="home" className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-        <div>
-          <h1 className="text-4xl font-extrabold leading-tight md:text-6xl">WELCOME TO <span className="text-gradient">TECH FORGE</span></h1>
-          <p className="mt-4 text-xl text-cyan">Building the Future Through Robotics & Technology</p>
-          <p className="mt-4 text-muted-foreground">Explore robotics, electronics, programming, and innovative technology projects. We also create modern, professional websites for businesses, creators, and personal brands.</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => go("projects")} className="btn btn-primary">Explore Projects</button>
-            <button onClick={() => setChannels(true)} className="btn btn-ghost">View Channel</button>
-            <button onClick={() => order()} className="btn btn-ghost">Order a Website</button>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wa"><MessageCircle className="size-4" />Chat on WhatsApp</a>
+      <section id="home" className="forge-hero relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.15fr_1fr] md:py-24">
+        <div className="hero-copy relative z-10 min-w-0">
+          <div className="hero-eyebrow"><span className="status-dot" /> BUILD. CODE. INNOVATE.</div>
+          <h1 className="hero-title mt-6 font-extrabold">WELCOME TO <span className="text-gradient block">TECH FORGE</span></h1>
+          <p className="mt-6 max-w-lg text-lg font-semibold leading-relaxed text-foreground md:text-xl">Building the Future Through<br className="hidden lg:block" /> Robotics & Technology</p>
+          <p className="mt-4 max-w-lg text-sm leading-7 text-muted-foreground md:text-base">Explore robotics, electronics, programming, and innovative technology projects. We also create modern, professional websites for businesses, creators, and personal brands.</p>
+          <div className="hero-actions mt-8 flex flex-wrap gap-3">
+            <button onClick={() => go("projects")} className="btn btn-primary">Explore Projects <ArrowUpRight className="size-4" /></button>
+            <button onClick={() => setChannels(true)} className="btn btn-ghost"><Youtube className="size-4" />View Channel</button>
+            <button onClick={() => order()} className="btn btn-ghost">Order a Website <ArrowUpRight className="size-4" /></button>
           </div>
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-cyan"><MessageCircle className="size-4 text-whatsapp" />Chat on WhatsApp <ArrowUpRight className="size-3" /></a>
         </div>
-        <div className="flex justify-center">
-          <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge official logo" className="glow w-64 animate-pulse rounded-full [animation-duration:4s] md:w-96" />
+        <div className="hero-visual relative flex items-center justify-center">
+          <div className="particle-field" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 23) % 100}%`, animationDelay: `${i * -0.7}s` }} />)}</div>
+          <div className="orbit orbit-one" aria-hidden="true" /><div className="orbit orbit-two" aria-hidden="true" />
+          <div className="logo-core"><img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge official logo" className="w-full rounded-full" fetchPriority="high" /></div>
+          <div className="tech-label tech-label-top"><Cpu className="size-4 text-cyan" /><span>ROBOTICS & ELECTRONICS</span></div>
+          <div className="tech-label tech-label-bottom"><Code2 className="size-4 text-cyan" /><span>CODE. CREATE. CONNECT.</span></div>
+          <span className="visual-coordinate" aria-hidden="true">TF / SYSTEM 01</span>
         </div>
+        <div className="hero-bottom md:col-span-2"><div className="flex flex-wrap gap-5 text-xs text-muted-foreground sm:gap-8">{[[Cpu, "Robotics"], [CircuitBoard, "Electronics"], [Code2, "Programming"], [Globe, "Web Development"]].map(([Icon, label]) => { const I = Icon as typeof Cpu; return <span key={String(label)} className="flex items-center gap-2"><I className="size-4 text-cyan" />{String(label)}</span>; })}</div><button onClick={() => go("projects")} className="hidden items-center gap-3 text-xs text-muted-foreground sm:flex">EXPLORE THE FORGE <ArrowDown className="size-4 text-cyan" /></button></div>
       </section>
 
       <Section id="projects" title="Robotics Projects">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p) => (
-            <div key={p.title} className="glass flex flex-col p-5 transition hover:-translate-y-1 hover:glow">
-              <div className="mb-4 flex h-32 items-center justify-center rounded-xl bg-background/60"><CircuitBoard className="size-14 text-cyan" /></div>
+          {projects.map((p, index) => {
+            const ProjectIcon = [Bot, Radio, Lightbulb, SlidersHorizontal, Monitor, CircuitBoard][index] ?? CircuitBoard;
+            return (
+            <div key={p.title} className="project-card glass flex flex-col p-5 transition hover:-translate-y-1">
+              <div className="project-visual mb-5 flex h-36 items-center justify-center rounded-xl"><span className="project-index">0{index + 1} / TECH FORGE</span><ProjectIcon className="size-12 text-cyan" strokeWidth={1.2} /><span className="project-corner" /></div>
               <h3 className="text-lg">{p.title}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.desc}</p>
               <div className="my-3 flex flex-wrap gap-2">{p.tags.map((t) => <span key={t} className="rounded-full border px-2 py-0.5 text-xs text-cyan">{t}</span>)}</div>
               <button onClick={() => setProj(p)} className="btn btn-ghost !py-2 text-sm">View Details</button>
             </div>
-          ))}
+          ); })}
         </div>
       </Section>
 

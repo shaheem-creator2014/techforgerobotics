@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep `/index` as a permanent redirect to `/` using the escaped `[index].tsx` route filename, so older page links resolve without duplicating the homepage.
+- Keep homepage visual tokens and shared presentation classes in `src/styles.css`; use lightweight CSS motion and cleaned-up IntersectionObserver effects for entrance animations, with reduced-motion fallbacks, to avoid additional dependencies.
