@@ -11,6 +11,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Tech Forge: robotics, electronics and programming projects, plus modern professional websites from $10." },
       { property: "og:title", content: "Tech Forge — Build. Code. Innovate." },
       { property: "og:description", content: "Robotics & electronics projects and professional website development." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,

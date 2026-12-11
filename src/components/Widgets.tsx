@@ -75,7 +75,9 @@ export function ForgeAssistant({ onOrder }: { onOrder: () => void }) {
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
   const end = useRef<HTMLDivElement>(null);
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [msgs, typing]);
+  useEffect(() => {
+    end.current?.scrollIntoView({ behavior: "smooth" });
+  }, [msgs, typing]);
 
   const send = (text: string) => {
     if (!text.trim()) return;
