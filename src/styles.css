@@ -23,15 +23,15 @@
 
 :root {
   --radius: 0.75rem;
-  --background: oklch(0.14 0.03 270);
-  --foreground: oklch(1 0 0);
-  --card: oklch(0.2 0.04 265);
+  --background: oklch(0.125 0.025 260);
+  --foreground: oklch(0.96 0.012 250);
+  --card: oklch(0.19 0.028 260);
   --primary: oklch(0.73 0.16 230);
   --primary-foreground: oklch(0.14 0.03 270);
   --cyan: oklch(0.88 0.15 195);
   --violet: oklch(0.58 0.22 285);
   --muted-foreground: oklch(0.75 0.03 250);
-  --border: oklch(0.73 0.16 230 / 20%);
+  --border: oklch(0.65 0.1 230 / 18%);
   --whatsapp: oklch(0.72 0.17 150);
   --whatsapp-foreground: oklch(1 0 0);
 }
@@ -40,45 +40,48 @@
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
-  h1, h2, h3 { font-family: var(--font-display); }
+  h1, h2 { font-family: var(--font-display); }
+  h3 { font-family: var(--font-sans); font-weight: 600; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; }
   input, select, textarea { color-scheme: dark; }
 }
 
 @utility glass {
-  background: color-mix(in oklab, var(--card) 55%, transparent);
+  background: linear-gradient(145deg, color-mix(in oklab, var(--card) 94%, transparent), color-mix(in oklab, var(--background) 88%, transparent));
   backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--radius-2xl);
 }
 @utility glow {
-  box-shadow: 0 0 24px color-mix(in oklab, var(--primary) 55%, transparent);
+  box-shadow: 0 0 32px color-mix(in oklab, var(--primary) 13%, transparent), inset 0 1px 0 color-mix(in oklab, var(--cyan) 9%, transparent);
 }
 @utility btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  padding: .7rem 1.3rem; border-radius: 999px; font-weight: 600; transition: all .2s;
+  padding: .8rem 1.2rem; border-radius: .65rem; font-size: .875rem; font-weight: 600; transition: transform .2s, box-shadow .2s, background .2s;
   &:hover { transform: translateY(-2px); }
   &:disabled { opacity: .5; cursor: not-allowed; transform: none; }
 }
 @utility btn-primary {
   background: linear-gradient(90deg, var(--primary), var(--cyan));
   color: var(--primary-foreground);
-  box-shadow: 0 0 20px color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow: 0 4px 20px color-mix(in oklab, var(--primary) 18%, transparent);
 }
 @utility btn-ghost {
-  border: 1px solid var(--primary); color: var(--cyan);
+  border: 1px solid color-mix(in oklab, var(--primary) 35%, transparent); color: var(--foreground);
   &:hover { background: color-mix(in oklab, var(--primary) 15%, transparent); }
 }
 @utility btn-wa { background: var(--whatsapp); color: var(--whatsapp-foreground); }
 @utility text-gradient {
-  background: linear-gradient(90deg, var(--cyan), var(--primary), var(--violet));
+  background: linear-gradient(100deg, var(--foreground), var(--cyan) 40%, var(--primary));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 @utility circuit-bg {
   background-image:
-    linear-gradient(color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in oklab, var(--primary) 8%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
-  animation: drift 30s linear infinite;
+    linear-gradient(color-mix(in oklab, var(--primary) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--primary) 3%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 @utility field {
   width: 100%; padding: .65rem .9rem; border-radius: var(--radius-lg);
@@ -87,3 +90,55 @@
   &:focus { border-color: var(--cyan); }
 }
 @keyframes drift { to { background-position: 48px 48px; } }
+
+.forge-page { background: radial-gradient(ellipse at 80% 8%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 35%); }
+.forge-header { box-shadow: 0 8px 32px color-mix(in oklab, var(--background) 45%, transparent); }
+.forge-hero { min-height: 720px; }
+.hero-eyebrow, .section-kicker { font-size: .65rem; letter-spacing: .2em; color: var(--cyan); font-weight: 600; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: .7rem; border: 1px solid var(--border); border-radius: 999px; padding: .6rem .9rem; background: color-mix(in oklab, var(--primary) 5%, transparent); }
+.status-dot { width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; box-shadow: 0 0 12px var(--cyan); }
+.hero-title { font-size: clamp(2.2rem, 4.6vw, 3.9rem); letter-spacing: -.045em; line-height: 1.2; }
+.hero-copy { animation: enter .9s ease both; }
+.hero-visual { height: 430px; min-width: 0; animation: enter 1.2s ease both; }
+.hero-visual::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--primary) 18%, transparent), transparent 68%); }
+.logo-core { position: relative; width: 70%; max-width: 310px; padding: 8px; border: 1px solid color-mix(in oklab, var(--cyan) 35%, transparent); border-radius: 50%; box-shadow: 0 0 50px color-mix(in oklab, var(--primary) 14%, transparent); }
+.orbit { position: absolute; border: 1px solid var(--border); border-radius: 50%; }
+.orbit-one { width: 90%; aspect-ratio: 1; max-width: 410px; border-left-color: var(--cyan); border-right-color: var(--primary); animation: orbit 40s linear infinite; }
+.orbit-two { width: 80%; aspect-ratio: 1; max-width: 365px; border-style: dashed; opacity: .45; animation: orbit 60s linear infinite reverse; }
+.tech-label { position: absolute; display: flex; align-items: center; gap: .6rem; font-size: .55rem; letter-spacing: .12em; padding: .85rem 1rem; border: 1px solid var(--border); border-radius: .5rem; background: color-mix(in oklab, var(--background) 93%, transparent); box-shadow: 0 10px 30px color-mix(in oklab, var(--background) 50%, transparent); }
+.tech-label-top { right: 0; top: 45px; }
+.tech-label-bottom { left: 0; bottom: 45px; }
+.visual-coordinate { position: absolute; bottom: 0; right: 10%; font-family: monospace; font-size: .65rem; letter-spacing: .1em; color: var(--muted-foreground); }
+.particle-field { position: absolute; inset: 0; pointer-events: none; }
+.particle-field i { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); animation: particle 7s ease-in-out infinite; }
+.hero-bottom { border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.75rem; }
+.forge-section { border-top: 1px solid color-mix(in oklab, var(--border) 50%, transparent); }
+.section-heading { text-align: center; margin-bottom: 3rem; }
+.heading-rule { width: 42px; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--primary)); margin: 1.4rem auto 0; }
+.project-card { transition: transform .25s, border-color .25s, box-shadow .25s; }
+.project-card:hover { border-color: color-mix(in oklab, var(--cyan) 45%, transparent); box-shadow: 0 12px 35px color-mix(in oklab, var(--primary) 7%, transparent); }
+.project-visual { position: relative; overflow: hidden; border: 1px solid var(--border); background: radial-gradient(circle, color-mix(in oklab, var(--primary) 12%, transparent), transparent 75%), repeating-linear-gradient(90deg, transparent 0 29px, color-mix(in oklab, var(--primary) 5%, transparent) 29px 30px); }
+.project-visual::after { content: ""; position: absolute; width: 80px; height: 80px; border: 1px solid var(--border); border-radius: 50%; }
+.project-index { position: absolute; top: 12px; left: 12px; font-family: monospace; font-size: .55rem; letter-spacing: .1em; color: var(--muted-foreground); }
+.project-corner { position: absolute; bottom: 12px; right: 12px; width: 12px; height: 12px; border-right: 1px solid var(--cyan); border-bottom: 1px solid var(--cyan); }
+.reveal-ready { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-ready.is-visible { opacity: 1; transform: none; }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes particle { 0%,100% { opacity: .15; transform: translateY(0); } 50% { opacity: .8; transform: translateY(-15px); } }
+@media (max-width: 767px) {
+  .forge-hero { min-height: auto; gap: 2rem; padding-top: 3rem; padding-bottom: 2rem; }
+  .hero-title { font-size: clamp(2rem, 7.8vw, 3.5rem); }
+  .hero-visual { height: 340px; max-width: 420px; width: 100%; margin-inline: auto; }
+  .logo-core { max-width: 230px; }
+  .tech-label-top { top: 20px; }
+  .tech-label-bottom { bottom: 30px; }
+  .hero-actions .btn { flex-grow: 1; }
+  .forge-section { padding-top: 4rem; padding-bottom: 4rem; }
+  .section-kicker { font-size: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-ready { opacity: 1; transform: none; }
+}

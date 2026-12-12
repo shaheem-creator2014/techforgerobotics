@@ -31,6 +31,7 @@ const FAQ = [
   ["Where can I watch your videos?", "On our YouTube channel @techforge.26 and our TikTok @tech.forge26."],
 ];
 const TYPES = ["Business", "Portfolio", "Personal", "E-commerce", "Educational", "Blog", "Other"];
+const DISCIPLINES = [[Cpu, "Robotics"], [CircuitBoard, "Electronics"], [Code2, "Programming"], [Globe, "Web Development"]] as const;
 
 function Section({ id, title, children }: { id: string; title?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLElement>(null);
@@ -81,7 +82,7 @@ function Index() {
       <header className="forge-header sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <button onClick={() => go("home")} className="flex min-w-0 items-center gap-3">
-            <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" className="size-10 rounded-full" />
+            <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" width={40} height={40} className="size-10 shrink-0 rounded-full" />
             <span className="truncate font-display text-sm font-extrabold tracking-wider">TECH <span className="text-cyan">FORGE</span></span>
           </button>
           <nav className="hidden gap-5 text-sm text-muted-foreground lg:flex" aria-label="Main navigation">
@@ -114,12 +115,12 @@ function Index() {
         <div className="hero-visual relative flex items-center justify-center">
           <div className="particle-field" aria-hidden="true">{Array.from({ length: 16 }, (_, i) => <i key={i} style={{ left: `${(i * 37) % 100}%`, top: `${(i * 23) % 100}%`, animationDelay: `${i * -0.7}s` }} />)}</div>
           <div className="orbit orbit-one" aria-hidden="true" /><div className="orbit orbit-two" aria-hidden="true" />
-          <div className="logo-core"><img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge official logo" className="w-full rounded-full" fetchPriority="high" /></div>
+          <div className="logo-core"><img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge official logo" width={400} height={400} className="w-full rounded-full" fetchPriority="high" /></div>
           <div className="tech-label tech-label-top"><Cpu className="size-4 text-cyan" /><span>ROBOTICS & ELECTRONICS</span></div>
           <div className="tech-label tech-label-bottom"><Code2 className="size-4 text-cyan" /><span>CODE. CREATE. CONNECT.</span></div>
           <span className="visual-coordinate" aria-hidden="true">TF / SYSTEM 01</span>
         </div>
-        <div className="hero-bottom md:col-span-2"><div className="flex flex-wrap gap-5 text-xs text-muted-foreground sm:gap-8">{[[Cpu, "Robotics"], [CircuitBoard, "Electronics"], [Code2, "Programming"], [Globe, "Web Development"]].map(([Icon, label]) => { const I = Icon as typeof Cpu; return <span key={String(label)} className="flex items-center gap-2"><I className="size-4 text-cyan" />{String(label)}</span>; })}</div><button onClick={() => go("projects")} className="hidden items-center gap-3 text-xs text-muted-foreground sm:flex">EXPLORE THE FORGE <ArrowDown className="size-4 text-cyan" /></button></div>
+        <div className="hero-bottom md:col-span-2"><div className="flex flex-wrap gap-5 text-xs text-muted-foreground sm:gap-8">{DISCIPLINES.map(([Icon, label]) => <span key={label} className="flex items-center gap-2"><Icon className="size-4 text-cyan" />{label}</span>)}</div><button onClick={() => go("projects")} className="hidden items-center gap-3 text-xs text-muted-foreground sm:flex">EXPLORE THE FORGE <ArrowDown className="size-4 text-cyan" /></button></div>
       </section>
 
       <Section id="projects" title="Robotics Projects">
@@ -247,7 +248,7 @@ function Index() {
       <footer className="border-t bg-card/40">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-3">
           <div>
-            <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" className="mb-3 size-16 rounded-full" />
+            <img src="/file_000000009f0881f48eba09926dd4a2e0.png" alt="Tech Forge logo" width={64} height={64} loading="lazy" className="mb-3 size-16 rounded-full" />
             <p className="text-cyan">{site.tagline}</p>
           </div>
           <div className="grid gap-1 text-sm">
