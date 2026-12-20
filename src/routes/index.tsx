@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2, ArrowUpRight, ArrowDown, Radio, Bot, Lightbulb, SlidersHorizontal, Monitor } from "lucide-react";
+import { Menu, X, Cpu, Code2, Globe, Zap, Youtube, MessageCircle, ChevronDown, Check, CircuitBoard, Music2, ArrowUpRight, ArrowDown, Radio, Bot, Lightbulb, SlidersHorizontal, Monitor, ExternalLink } from "lucide-react";
 import { packages, projects, site, videos, waLink } from "@/config/site";
 import { ChannelLinks, ForgeAssistant, Modal, TikTokButton, WhatsAppFloat } from "@/components/Widgets";
+import { AppsGrid, CustomCards, FileList, GalleryGrid, VideoCard } from "@/components/DynamicContent";
+import { slugify, usePublishedItems, type Item } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,7 +20,11 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const NAV: [string, string][] = [["Home", "home"], ["Projects", "projects"], ["Portfolio", "portfolio"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
+const NAV: [string, string][] = [["Home", "home"], ["Projects", "projects"], ["Apps", "apps"], ["Portfolio", "portfolio"], ["Videos", "videos"], ["Services", "services"], ["Order Website", "order"], ["About", "about"], ["Contact", "contact"]];
+// One shape for project cards, whether they come from site.ts or from /admin.
+type ProjectView = { title: string; desc: string; tags: string[]; details: string; image?: string | undefined; images?: string[]; link?: string | null };
+const fromItem = (item: Item): ProjectView => ({ title: item.title, desc: item.description, tags: item.tags, details: item.details || item.description, image: item.icon_url || item.images[0], images: item.images, link: item.link_url });
+
 const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
 const FAQ = [
@@ -50,7 +56,7 @@ function Section({ id, title, children }: { id: string; title?: string; children
   }, []);
   return (
     <section ref={ref} id={id} className="forge-section mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8">
-      {title && <div className="section-heading"><span className="section-kicker">{id === "services" ? "DIGITAL EXPERIENCES" : id === "projects" ? "ENGINEERED TO INSPIRE" : `TECH FORGE / ${id.toUpperCase()}`}</span><h2 className="mt-3 text-2xl font-extrabold md:text-4xl">{title}</h2><div className="heading-rule" /></div>}
+      {title && <div className="section-heading"><span className="section-kicker">{id === "services" ? "DIGITAL EXPERIENCES" : id === "apps" ? "BUILT FOR ANDROID" : id === "projects" ? "ENGINEERED TO INSPIRE" : `TECH FORGE / ${(id.startsWith("s-") ? title : id).toUpperCase()}`}</span><h2 className="mt-3 text-2xl font-extrabold md:text-4xl">{title}</h2><div className="heading-rule" /></div>}
       {children}
     </section>
   );
@@ -59,7 +65,30 @@ function Section({ id, title, children }: { id: string; title?: string; children
 function Index() {
   const [menu, setMenu] = useState(false);
   const [channels, setChannels] = useState(false);
-  const [proj, setProj] = useState<(typeof projects)[number] | null>(null);
+  const [proj, setProj] = useState<ProjectView | null>(null);
+
+  // Content added from the /admin page, grouped by type.
+  const items = usePublishedItems();
+  const ofType = (t: Item["type"]) => items.filter((i) => i.type === t);
+  const apps = ofType("app");
+  const dbVideos = ofType("video");
+  const gallery = ofType("gallery");
+  const files = ofType("file");
+  const allProjects: ProjectView[] = [...ofType("project").map(fromItem), ...projects];
+  const customSections: { name: string; id: string; items: Item[] }[] = [];
+  for (const item of ofType("custom")) {
+    const name = item.section?.trim() || "More";
+    let group = customSections.find((g) => g.name === name);
+    if (!group) { group = { name, id: `s-${slugify(name)}`, items: [] }; customSections.push(group); }
+    group.items.push(item);
+  }
+  const nav: [string, string][] = [
+    ...NAV.slice(0, -2),
+    ...(gallery.length ? [["Gallery", "gallery"] as [string, string]] : []),
+    ...(files.length ? [["Downloads", "downloads"] as [string, string]] : []),
+    ...customSections.map((g) => [g.name, g.id] as [string, string]),
+    ...NAV.slice(-2),
+  ];
   const [tab, setTab] = useState<"tiktok" | "youtube">("tiktok");
   const [faq, setFaq] = useState<number | null>(0);
   const [pkg, setPkg] = useState("");
@@ -86,14 +115,14 @@ function Index() {
             <span className="truncate font-display text-sm font-extrabold tracking-wider">TECH <span className="text-cyan">FORGE</span></span>
           </button>
           <nav className="hidden gap-5 text-sm text-muted-foreground lg:flex" aria-label="Main navigation">
-            {NAV.filter(([, id]) => id !== "order").map(([n, id]) => <button key={id} onClick={() => go(id)} className="hover:text-cyan">{n}</button>)}
+            {nav.filter(([, id]) => id !== "order").map(([n, id]) => <button key={id} onClick={() => go(id)} className="hover:text-cyan">{n}</button>)}
           </nav>
           <button onClick={() => order()} className="btn btn-primary hidden !py-2 text-sm lg:inline-flex">Order Website</button>
           <button className="rounded-lg border p-2 text-cyan lg:hidden" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu}>{menu ? <X /> : <Menu />}</button>
         </div>
         {menu && (
           <nav className="grid gap-1 border-t px-4 py-3 lg:hidden">
-            {NAV.map(([n, id]) => <button key={id} onClick={() => { setMenu(false); go(id); }} className="py-2 text-left hover:text-cyan">{n}</button>)}
+            {nav.map(([n, id]) => <button key={id} onClick={() => { setMenu(false); go(id); }} className="py-2 text-left hover:text-cyan">{n}</button>)}
           </nav>
         )}
       </header>
@@ -125,11 +154,11 @@ function Index() {
 
       <Section id="projects" title="Robotics Projects">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((p, index) => {
+          {allProjects.map((p, index) => {
             const ProjectIcon = [Bot, Radio, Lightbulb, SlidersHorizontal, Monitor, CircuitBoard][index] ?? CircuitBoard;
             return (
             <div key={p.title} className="project-card glass flex flex-col p-5 transition hover:-translate-y-1">
-              <div className="project-visual mb-5 flex h-36 items-center justify-center rounded-xl"><span className="project-index">0{index + 1} / TECH FORGE</span><ProjectIcon className="size-12 text-cyan" strokeWidth={1.2} /><span className="project-corner" /></div>
+              <div className="project-visual mb-5 flex h-36 items-center justify-center rounded-xl">{p.image ? <img src={p.image} alt={p.title} className="absolute inset-0 size-full object-cover" loading="lazy" /> : <ProjectIcon className="size-12 text-cyan" strokeWidth={1.2} />}<span className="project-index">{String(index + 1).padStart(2, "0")} / TECH FORGE</span><span className="project-corner" /></div>
               <h3 className="text-lg">{p.title}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.desc}</p>
               <div className="my-3 flex flex-wrap gap-2">{p.tags.map((t) => <span key={t} className="rounded-full border px-2 py-0.5 text-xs text-cyan">{t}</span>)}</div>
@@ -137,6 +166,11 @@ function Index() {
             </div>
           ); })}
         </div>
+      </Section>
+
+      <Section id="apps" title="Apps">
+        <p className="mx-auto -mt-6 mb-10 max-w-2xl text-center text-muted-foreground">Android apps built by Tech Forge. Download the APK and try them on your phone.</p>
+        <AppsGrid apps={apps} />
       </Section>
 
       <Section id="portfolio" title="Website Portfolio">
@@ -152,10 +186,21 @@ function Index() {
               <a href="https://studysnaphw.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn btn-primary">Visit Website</a>
             </div>
           </article>
+          {ofType("portfolio").map((site) => (
+            <article key={site.id} className="glass flex flex-col overflow-hidden p-5">
+              <div className="mb-4 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-background/60">
+                {site.icon_url || site.images[0] ? <img src={site.icon_url || site.images[0]} alt={site.title} className="size-full object-cover" loading="lazy" /> : <Globe className="size-14 text-cyan" aria-hidden="true" />}
+              </div>
+              <h3 className="text-xl font-bold">{site.title}</h3>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{site.description}</p>
+              {site.link_url && <div className="mt-5"><a href={site.link_url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Visit Website</a></div>}
+            </article>
+          ))}
         </div>
       </Section>
 
       <Section id="videos" title="Videos">
+        {dbVideos.length > 0 && <div className="mb-8 grid gap-6 md:grid-cols-2">{dbVideos.map((v) => <VideoCard key={v.id} video={v} />)}</div>}
         <div className="mb-6 flex justify-center gap-2">
           {(["tiktok", "youtube"] as const).map((t) => (
             <button key={t} onClick={() => setTab(t)} className={`btn !py-2 ${tab === t ? "btn-primary" : "btn-ghost"}`}>{t === "tiktok" ? "TikTok Videos" : "YouTube Videos"}</button>
@@ -175,6 +220,10 @@ function Index() {
           {tab === "youtube" && <a href={site.youtubeUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-4"><Youtube className="size-4" />Watch on YouTube</a>}
         </div>
       </Section>
+
+      {gallery.length > 0 && <Section id="gallery" title="Gallery"><GalleryGrid items={gallery} /></Section>}
+      {files.length > 0 && <Section id="downloads" title="Downloads"><FileList items={files} /></Section>}
+      {customSections.map((g) => <Section key={g.id} id={g.id} title={g.name}><CustomCards items={g.items} /></Section>)}
 
       <Section id="services" title="Let's Build Your Dream Website">
         <p className="mx-auto -mt-6 mb-10 max-w-2xl text-center text-muted-foreground">Get a modern, professional, and mobile-friendly website built for your business, personal brand, or project.</p>
@@ -253,7 +302,7 @@ function Index() {
           </div>
           <div className="grid gap-1 text-sm">
             <b>Quick Links</b>
-            {NAV.map(([n, id]) => <button key={id} onClick={() => go(id)} className="text-left text-muted-foreground hover:text-cyan">{n === "Projects" ? "Robotics Projects" : n === "Services" ? "Website Services" : n}</button>)}
+            {nav.map(([n, id]) => <button key={id} onClick={() => go(id)} className="text-left text-muted-foreground hover:text-cyan">{n === "Projects" ? "Robotics Projects" : n === "Services" ? "Website Services" : n}</button>)}
           </div>
           <div className="grid content-start gap-1 text-sm">
             <b>Connect</b>
@@ -268,7 +317,12 @@ function Index() {
 
       <Modal open={channels} onClose={() => setChannels(false)} title="Our Channels"><ChannelLinks /></Modal>
       <Modal open={!!proj} onClose={() => setProj(null)} title={proj?.title ?? ""}>
-        {proj && <><p className="text-muted-foreground">{proj.details}</p><div className="mt-4 flex flex-wrap gap-2">{proj.tags.map((t) => <span key={t} className="rounded-full border px-2 py-0.5 text-xs text-cyan">{t}</span>)}</div></>}
+        {proj && <>
+          {proj.images && proj.images.length > 0 && <div className="mb-4 flex gap-2 overflow-x-auto">{proj.images.map((src) => <img key={src} src={src} alt={proj.title} className="h-40 shrink-0 rounded-lg object-cover" />)}</div>}
+          <p className="whitespace-pre-line text-muted-foreground">{proj.details}</p>
+          <div className="mt-4 flex flex-wrap gap-2">{proj.tags.map((t) => <span key={t} className="rounded-full border px-2 py-0.5 text-xs text-cyan">{t}</span>)}</div>
+          {proj.link && <a href={proj.link} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-4"><ExternalLink className="size-4" />Open link</a>}
+        </>}
       </Modal>
       <WhatsAppFloat />
       <ForgeAssistant onOrder={() => order()} />

@@ -6,7 +6,7 @@ export function Modal({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-background/80 p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
-      <div className="glass glow w-full max-w-md p-6" onClick={(e) => e.stopPropagation()}>
+      <div className="glass glow max-h-[90vh] w-full max-w-md overflow-y-auto p-6" onClick={(e) => e.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg text-cyan">{title}</h3>
           <button onClick={onClose} aria-label="Close"><X /></button>
