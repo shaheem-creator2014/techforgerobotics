@@ -1,3 +1,4 @@
+import { publishedFallback } from "@/config/published";
 // Everything you add from /admin is an "Item".
 // This file has the Item type, loading items, and file upload helpers.
 import { useEffect, useState } from "react";
@@ -59,7 +60,7 @@ export const ITEM_TYPES: { value: ItemType; label: string; hint: string }[] = [
 
 // Load all published items once when the page opens.
 export function usePublishedItems(): Item[] {
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<Item[]>(supabase ? [] : publishedFallback);
 
   useEffect(() => {
     if (!supabase) return;

@@ -11,7 +11,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Visit the address printed by Vite. For the published catalogue, copy .env.example to .env.local and set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. Use the existing project's public values. Without both, only built-in entries appear and the admin backend is unavailable. Keep service-role keys out of the browser and enforce row-level security and storage policies. See ADMIN-SETUP.md.
+Visit the address printed by Vite. For the published catalogue, copy .env.example to .env.local and set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY. Use the existing project's public values. Without both, built-in entries and the static public app snapshot in src/config/published.ts appear and the admin backend is unavailable. Keep service-role keys out of the browser and enforce row-level security and storage policies. See ADMIN-SETUP.md.
 
 ## Explore
 
