@@ -75,7 +75,14 @@ export function usePublishedItems(): Item[] {
           console.error("Could not load items:", error.message);
           return;
         }
-        if (!cancelled) setItems((data ?? []) as Item[]);
+        if (!cancelled)
+          setItems(
+            ((data ?? []) as Item[]).map((item) => ({
+              ...item,
+              link_url: publicLink(item.link_url),
+              file_url: publicLink(item.file_url),
+            })),
+          );
       });
     return () => {
       cancelled = true;
@@ -143,4 +150,13 @@ export function slugify(text: string): string {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "") || "section"
   );
+}
+function publicLink(url: string | null) {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    return ["https:", "http:"].includes(parsed.protocol) ? parsed.href : null;
+  } catch {
+    return null;
+  }
 }

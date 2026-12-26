@@ -1,0 +1,61 @@
+type Tool = [string, string, string, (...v: number[]) => number, string];
+export const tools: Tool[] = [
+  [
+    "Resistor colour code",
+    "First,Second,Multiplier,Tolerance",
+    "(10a + b) × 10ⁿ · four bands",
+    (a, b, n) => (10 * a + b) * 10 ** (n - 2),
+    "Ω",
+  ],
+  [
+    "Ohm’s law",
+    "Voltage (V),Resistance (Ω)",
+    "I = V / R · current through a resistor",
+    (v, r) => v / r,
+    "A",
+  ],
+  [
+    "Voltage divider",
+    "Supply (V),Top Ω,Bottom Ω",
+    "Unloaded output = Vs × R₂ / (R₁ + R₂)",
+    (v, a, b) => (v * b) / (a + b),
+    "V",
+  ],
+  [
+    "LED resistor",
+    "Supply (V),Forward (V),Current (mA)",
+    "Minimum R = (Vs − Vf) / I · round up",
+    (v, f, i) => (v > f ? ((v - f) * 1000) / i : NaN),
+    "Ω",
+  ],
+  ["Electrical power", "Voltage (V),Current (A)", "DC power = V × I", (v, i) => v * i, "W"],
+  [
+    "Battery runtime",
+    "Capacity (mAh),Load (mA)",
+    "Ideal hours = capacity / constant load",
+    (c, i) => c / i,
+    "h",
+  ],
+  [
+    "Resistance",
+    "R₁ (Ω),R₂ (Ω)",
+    "Series = R₁ + R₂ · parallel = R₁R₂ / (R₁ + R₂)",
+    (a, b) => a + b,
+    "Ω",
+  ],
+  [
+    "PWM duty cycle",
+    "On time (ms),Cycle (ms)",
+    "Duty = on time / period × 100",
+    (a, b) => (a <= b ? (a / b) * 100 : NaN),
+    "%",
+  ],
+  ["Frequency and period", "Frequency (Hz)", "Period = 1 / frequency", (f) => 1 / f, "s"],
+  [
+    "Unit converter",
+    "Value,From,To",
+    "Scale prefixes within one unit · value × from / to",
+    (v, a, b) => v * 10 ** ((a - b) * 3),
+    "",
+  ],
+];
