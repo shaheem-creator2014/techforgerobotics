@@ -175,9 +175,11 @@ function reply(q: string): Msg {
 }
 
 export function ForgeAssistant({
+  onAI,
   onOrder,
   command,
 }: {
+  onAI?: () => void;
   command?: (s: string) => string | undefined;
   onOrder: () => void;
 }) {
@@ -265,6 +267,17 @@ export function ForgeAssistant({
             <div className="flex items-center gap-2 font-display text-cyan">
               <Bot className="size-5" />
               TechForge JARVIS
+              {onAI && (
+                <button
+                  className="btn btn-primary ml-auto !py-1"
+                  onClick={() => {
+                    setOpen(false);
+                    onAI();
+                  }}
+                >
+                  Ask AI
+                </button>
+              )}
             </div>
             <div className="text-xs text-muted-foreground">
               Rule-based · Try “Open Robotics Lab”

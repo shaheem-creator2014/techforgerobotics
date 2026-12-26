@@ -41,3 +41,9 @@ Before publishing, test authenticated admin CRUD with a staging database, voice 
 ## Instruments
 
 Open the second row of homepage tools or use Ctrl+K. Circuit Designer saves LED wiring locally, previews the sequence and generates an ESP32 Arduino sketch. Robot Arm solves planar inverse kinematics for two ideal links without collisions or joint limits. Serial Monitor reads newline-delimited numbers via Web Serial on supported desktop browsers over HTTPS. Disconnect actuators before opening a port because some boards reset. Demo data is generated locally. Stop before exporting to freeze the latest 1,000 samples.
+
+## Ask AI
+
+Open Ask AI on the homepage or from the JARVIS panel. The first submission downloads the selected Unsloth Q4_K_M quantization of Qwen3 (0.6B, 1.7B or 4B) from Hugging Face. These are pretrained models. The client runs inference with wllama and WebAssembly, without a hosted inference service. Browser storage may cache the model. Clear site data to remove stored models and local preferences. Use a recent desktop browser and start with Fast on lower-memory devices.
+
+Text prompts stay in the tab. The model sees up to three prior exchanges subject to a context budget. Closing the chat clears the conversation. It cannot browse, operate hardware or run generated code. Check factual claims and code before use. The separate rule-based assistant still handles site navigation and speech commands.

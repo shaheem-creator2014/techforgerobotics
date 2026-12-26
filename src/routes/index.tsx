@@ -129,6 +129,7 @@ const FAQ = [
   ],
 ];
 const TYPES = ["Business", "Portfolio", "Personal", "E-commerce", "Educational", "Blog", "Other"];
+const Chat = lazy(() => import("@/components/Chat"));
 const Robot = lazy(() => import("@/components/Robot"));
 const modules = [
   ["Robotics Lab", Cpu, lazy(() => import("@/components/Lab")), 8, "simulations"],
@@ -285,6 +286,7 @@ function Index() {
   const entries: [string, string][] = [
     ...nav,
     ...modules.map(([name]) => [name, name] as [string, string]),
+    ["Ask AI", "Ask AI"],
     ["Pricing", "services"],
     ["FAQ", "faq"],
     ["Website prices", "services"],
@@ -312,7 +314,7 @@ function Index() {
     setMenu(false);
     const p = allProjects.find((v) => v.title === id);
     if (p) view(p);
-    else if (modules.some((m) => m[0] === id)) P(id);
+    else if (id === "Ask AI" || modules.some((m) => m[0] === id)) P(id);
     else go(id);
   }
   const sharedOpened = useRef(false);
@@ -417,7 +419,7 @@ function Index() {
         </div>
         {menu && (
           <nav className="grid gap-1 border-t px-4 py-3 lg:hidden">
-            {entries.slice(0, nav.length + modules.length).map(([n, id]) => (
+            {entries.slice(0, nav.length + modules.length + 1).map(([n, id]) => (
               <button
                 key={id}
                 onClick={() => {
@@ -449,6 +451,10 @@ function Index() {
             first LED to a connected ESP32.
           </p>
           <div className="hero-actions mt-8 flex flex-wrap gap-3">
+            <button className="btn btn-ghost" onClick={() => P("Ask AI")}>
+              <Bot size={18} />
+              Ask AI
+            </button>
             <button onClick={() => P("Robotics Lab")} className="btn btn-primary">
               <Cpu size={18} />
               Open Robotics Lab
@@ -989,7 +995,7 @@ function Index() {
           </div>
           <div className="grid gap-1 text-sm">
             <b>Quick Links</b>
-            {entries.slice(0, nav.length + modules.length).map(([n, id]) => (
+            {entries.slice(0, nav.length + modules.length + 1).map(([n, id]) => (
               <button
                 key={id}
                 onClick={() => jump(id!)}
@@ -1121,7 +1127,11 @@ function Index() {
         )}
       </Modal>
       <Modal open={!!panel} title={panel} onClose={() => P("")}>
-        {panel === "Search" ? (
+        {panel === "Ask AI" ? (
+          <Suspense fallback={<p>Opening chat…</p>}>
+            <Chat />
+          </Suspense>
+        ) : panel === "Search" ? (
           <Palette entries={entries} jump={jump} />
         ) : (
           modules.map(
@@ -1152,6 +1162,7 @@ function Index() {
       </div>
       <WhatsAppFloat />
       <ForgeAssistant
+        onAI={() => P("Ask AI")}
         command={(v) => {
           if (/dark mode|light mode/.test(v)) {
             theme(!v.includes("dark"));
