@@ -13,6 +13,17 @@ export default function Chat() {
     [busy, work] = useState(false),
     [status, report] = useState(""),
     [ready, loaded] = useState(false);
+  const [quota, setQuota] = useState(Infinity);
+  useEffect(() => {
+    navigator.storage
+      ?.estimate?.()
+      .then(({ quota }) => {
+        if (!quota || task.current || engine.current) return;
+        setQuota(quota);
+        if (quota < 1200000000) choose("0.6");
+      })
+      .catch(() => {});
+  }, []);
   const engine = useRef<Wllama | null>(null),
     task = useRef<AbortController | null>(null),
     feed = useRef<HTMLDivElement>(null);
@@ -106,7 +117,9 @@ export default function Chat() {
       report(
         signal.aborted
           ? "Stopped"
-          : "Unable to run this model. Check your network, browser storage and available memory. Try Fast in desktop Chrome.",
+          : String(error).includes("QuotaExceeded")
+            ? "Browser storage is full. Free space or open a regular browser window and retry."
+            : "Unable to run this model. Check your network, browser storage and available memory. Try Fast in desktop Chrome.",
       );
       const old = engine.current;
       engine.current = null;
@@ -139,15 +152,20 @@ export default function Chat() {
             Choose your model
             <select value={size} disabled={busy} onChange={(e) => choose(e.target.value)}>
               {models.map(([id, title]) => (
-                <option key={id} value={id}>
+                <option
+                  key={id}
+                  value={id}
+                  disabled={id === "4" ? quota < 2700000000 : id === "1.7" && quota < 1200000000}
+                >
                   Qwen3 {id}B · {title}
                 </option>
               ))}
             </select>
           </label>
           <p className="text-sm text-muted-foreground">
-            First send downloads the model from Hugging Face. Use Wi-Fi. Your prompts stay on this
-            device. Speed depends on hardware. Closing chat clears messages and unloads the model.
+            {quota < 1200000000 && "Limited browser storage detected. Fast selected. "}First send
+            downloads the model from Hugging Face. Use Wi-Fi. Your prompts stay on this device.
+            Speed depends on hardware. Closing chat clears messages and unloads the model.
           </p>
         </>
       )}
