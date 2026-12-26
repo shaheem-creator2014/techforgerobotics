@@ -1,3 +1,4 @@
+import { Cable, Activity, Move3d } from "lucide-react";
 import { lazy, Suspense } from "react";
 import { Sun, Moon, Search, ArrowUp, Compass, Terminal } from "lucide-react";
 import { level } from "@/lib/guides";
@@ -133,6 +134,9 @@ const modules = [
   ["Robotics Lab", Cpu, lazy(() => import("@/components/Lab")), 8, "simulations"],
   ["Coding Studio", Terminal, lazy(() => import("@/components/Studio")), 3, "languages"],
   ["Toolbox", SlidersHorizontal, lazy(() => import("@/components/Tools")), 10, "calculators"],
+  ["Circuit Designer", Cable, lazy(() => import("@/components/Designer")), 4, "LED channels"],
+  ["Serial Monitor", Activity, lazy(() => import("@/components/Scope")), 0, "USB · Live plot"],
+  ["Robot Arm", Move3d, lazy(() => import("@/components/Arm")), 2, "axis simulator"],
 ] as const;
 function Section({
   id,
@@ -413,7 +417,7 @@ function Index() {
         </div>
         {menu && (
           <nav className="grid gap-1 border-t px-4 py-3 lg:hidden">
-            {entries.slice(0, nav.length + 3).map(([n, id]) => (
+            {entries.slice(0, nav.length + modules.length).map(([n, id]) => (
               <button
                 key={id}
                 onClick={() => {
@@ -482,7 +486,7 @@ function Index() {
               <span>
                 {name}
                 <small>
-                  {Math.min(count, n)} {title}
+                  {n ? Math.min(count, n) : null} {title}
                 </small>
               </span>
               <ArrowUpRight />
@@ -985,7 +989,7 @@ function Index() {
           </div>
           <div className="grid gap-1 text-sm">
             <b>Quick Links</b>
-            {entries.slice(0, nav.length + 3).map(([n, id]) => (
+            {entries.slice(0, nav.length + modules.length).map(([n, id]) => (
               <button
                 key={id}
                 onClick={() => jump(id!)}

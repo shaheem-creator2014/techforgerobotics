@@ -37,3 +37,7 @@ VERCEL=1 bun run build
 The dev and build scripts copy Pyodide assets from node_modules into ignored public/runtime. Use the normal build script on Vercel with Node 24. Nitro selects the Vercel preset when VERCEL is set. Verify both Supabase public variables on the target before any release. Keep the existing Google verification file. Update the canonical hostname in sitemap.xml, robots.txt and the route metadata if the domain changes.
 
 Before publishing, test authenticated admin CRUD with a staging database, voice on a supported device, installation on target mobile browsers, the WhatsApp draft and published media. Do not push to a connected Lovable or Vercel branch until the owner approves release.
+
+## Instruments
+
+Open the second row of homepage tools or use Ctrl+K. Circuit Designer saves LED wiring locally, previews the sequence and generates an ESP32 Arduino sketch. Robot Arm solves planar inverse kinematics for two ideal links without collisions or joint limits. Serial Monitor reads newline-delimited numbers via Web Serial on supported desktop browsers over HTTPS. Disconnect actuators before opening a port because some boards reset. Demo data is generated locally. Stop before exporting to freeze the latest 1,000 samples.
